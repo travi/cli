@@ -7,3 +7,17 @@ extends:
 
 parserOptions:
   ecmaVersion: 2022
+
+settings:
+  import/resolver:
+    node:
+      engines: false
+
+overrides:
+  - files:
+      - 'test/integration/**/*.js'
+    settings:
+      import/resolver:
+        node:
+          engines: true
+          moduleSystem: import

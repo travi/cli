@@ -123,6 +123,7 @@
     "commitlint-config-travi": "1.4.74",
     "cz-conventional-changelog": "6.1.2",
     "deep-equal": "2.2.3",
+    "eslint-import-resolver-node": "0.4.0",
     "execa": "10.2.1",
     "get-bin-path": "11.0.1",
     "globstar": "1.0.0",
