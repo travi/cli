@@ -5,10 +5,6 @@ import {load as loadConfig} from '@form8ion/config-file';
 import {Given, Then, When} from '@cucumber/cucumber';
 import any from '@travi/any';
 import {assert} from 'chai';
-import stubbedFs from 'mock-fs';
-
-import {githubToken} from '../vcs/github-api-steps.js';
-import {stubbedNodeModules} from '../common-steps.js';
 
 Given('the eslint config to be extended exists from the form8ion scope', async function () {
   this.scope = any.word();
@@ -30,12 +26,6 @@ When('the high-level eslint-config scaffolder is executed', async function () {
   const repoShouldBeCreated = this.getAnswerFor(projectQuestionNames.GIT_REPO);
 
   const {default: extendEslintConfig} = (await import('../../../../../src/extend-eslint-config/action.js'));
-
-  stubbedFs({
-    [`${process.env.HOME}/.netrc`]: `machine api.github.com\n  login ${githubToken}`,
-    [`${process.env.HOME}/.gitconfig`]: `[github]\n\tuser = ${this.githubUser}`,
-    node_modules: stubbedNodeModules
-  });
 
   await extendEslintConfig({
     [projectQuestionNames.PROJECT_NAME]: this.projectName,
